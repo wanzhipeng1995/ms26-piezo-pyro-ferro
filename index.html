@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>压电性 · 热释电性 · 铁电性:正逆压电效应 · 压电参量 · 热释电 · 电滞回线 · 电畴 · BaTiO₃ 自发极化 · 点群关系</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 布局:页头 + 8 个步骤;主画布(全宽);副画布 | 本步讲解(要点 + 推理链 + 试一试);控制;名词解释;原理与公式。 */
+:root{
+  --bg:#F1F1F5; --surface:#FFFFFF; --surface-2:#F5F5F9; --ink:#191A24; --muted:#5E6072; --line:#D8D9E3;
+  --accent:#4C3FB8; --accent-ink:#FFFFFF; --accent-soft:#E7E4FA;
+  --atom:#3B3D52; --pos:#E03131; --neg:#1C7ED6; --wave:#4C3FB8; --c1:#E8590C; --c2:#2B8A3E; --c3:#C2255C; --gap:#E03131;
+  --grid:rgba(25,26,36,.08); --tick:rgba(25,26,36,.45); --pill:rgba(255,255,255,.93); --canvas:#FBFBFD;
+  --f-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0;font-weight:750}
+.lede{margin:6px 0 0;color:var(--muted);max-width:86ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.tab small{font-size:11.5px;color:var(--muted)}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:10px 14px 8px;flex-wrap:wrap}
+.panel-head b{font-size:14px;font-weight:650}
+.panel-head span{font-size:12px;color:var(--muted)}
+.cv{position:relative;width:100%;background:var(--canvas)}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aBox{aspect-ratio:2.5/1;min-height:240px}
+#bBox{aspect-ratio:1.3/1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:13px;margin:0;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.lesson h3{margin:0;font-size:17px}
+.lesson p{margin:0;font-size:14.5px}
+.lesson ul,.lesson ol{margin:0;padding-left:20px;font-size:14px}
+.lesson li+li{margin-top:3px}
+.chain{border-left:3px solid var(--accent);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.chain .q{font-family:"Times New Roman",Times,serif;font-size:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;overflow-x:auto;white-space:nowrap}
+.chain .q small{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:8px}
+.try{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.try b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 20px;align-items:end}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.field label{font-size:13.5px}
+.field output{font-family:var(--f-num);font-size:13px;font-weight:600}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:7px 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.read{font-family:var(--f-num);font-size:13.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+.tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tip b{color:var(--accent)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gloss div{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface-2);font-size:13.5px}
+.gloss div b{display:block;color:var(--accent);margin-bottom:2px}
+details.theory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.theory>summary{cursor:pointer;padding:14px 16px;font-weight:650;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.theory>summary::-webkit-details-marker{display:none}
+details.theory>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details.theory[open]>summary::before{transform:rotate(45deg)}
+details.theory>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.tb{padding:0 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.tb h3{font-size:15px;margin:0 0 6px}
+.tb p{margin:0 0 8px}
+.eq{font-family:"Times New Roman",Times,serif;font-size:17px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 10px;overflow-x:auto;white-space:nowrap}
+@media (max-width:900px){.pair,.tb{grid-template-columns:minmax(0,1fr)} #aBox{aspect-ratio:1.6/1} .tab{flex:1 1 calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<style>
+.ctab{border-collapse:collapse;font-size:12.5px;width:100%;margin:6px 0}
+.ctab th,.ctab td{border:1px solid var(--line);padding:2px 6px;text-align:center}
+.ctab th{background:var(--surface-2);color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">材料物理性能(北航·田莳)第3章 3.4 压电性和热释电性 · 3.5.1–3.5.2 铁电体、电畴、自发极化的起源 · 交互演示</p>
+      <h1>力、热、场怎样变成电:压电 → 热释电 → 铁电</h1>
+      <p class="lede">按书里“由简单到复杂”的顺序:压电性只要求晶体<b>没有对称中心</b>;热释电性还要求有<b>极轴、自发极化</b>;铁电性更进一步,要求自发极化<b>能被外电场翻转</b>(电滞回线、电畴)。九步:正压电实验 → 逆压电与电致伸缩 → 为什么没有对称中心才有压电性 → 压电参量 Q_m 与 K → 热释电 → 电滞回线 → 电畴 → BaTiO₃ 自发极化的起源 → 32 个点群里的包含关系。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="步骤" id="tabs"></div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><b id="aTitle"></b><span id="aSub"></span></div>
+    <div class="cv" id="aBox"><canvas id="cvA"></canvas></div>
+  </section>
+
+  <section class="pair">
+    <div class="panel">
+      <div class="panel-head"><b id="bTitle"></b><span id="bSub"></span></div>
+      <div class="cv" id="bBox"><canvas id="cvB"></canvas></div>
+    </div>
+    <div class="card lesson" id="lesson"></div>
+  </section>
+
+  <section class="card">
+    <h2>控制</h2>
+    <div class="ctl" id="ctl"></div>
+    <div class="btns" id="btns"></div>
+    <div class="read" id="read" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>名词解释(正文里带虚线下划线的词可以点开)</h2>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <details class="theory">
+    <summary>本页公式汇总<span>压电方程 · 参量 · 热释电 · 铁电</span></summary>
+    <div class="tb">
+      <section><h3>压电方程</h3><div class="eq">D_m = d_mj T_j(正压电,3.56);D_m = e_mi S_i(3.57)
+S_i = d_ni E_n;T_j = e_nj E_n(逆压电,3.59–3.60);S = dᵀE
+电致伸缩:S ∝ E²
+α-石英非零:d₁₁,d₁₂ = −d₁₁,d₁₄,d₂₅,d₂₆</div></section>
+      <section><h3>参量</h3><div class="eq">Q_m = 2πW_m/ΔW_m(3.64)
+K² = 逆压电转换的机械能/输入电能 = 正压电转换的电能/输入机械能(3.65)
+热释电:D = P_s + εE(3.68);P_g = p + E ∂ε/∂T;p = ∂P_s/∂T</div></section>
+      <section><h3>铁电</h3><div class="eq">电滞回线参量:P_s(饱和)、P_r(剩余)、E_c(矫顽场)
+BaTiO₃:>120℃ 立方;5–120℃ 四方;−90–5℃ 斜方;<−90℃ 菱方
+180° 畴壁 (5–20)×10⁻¹⁰ m;90° 畴壁 (50–100)×10⁻¹⁰ m</div></section>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2, PI = Math.PI;
+const GL = {
+  '压电效应': '1880 年居里兄弟在 α-石英上发现:沿特定方向加力,垂直平面上出现正负束缚电荷。已知压电体超过千种(晶体、陶瓷、聚合物、骨骼)。',
+  '正压电效应': '机械能 → 电能:晶体受力,特定方向表面出现束缚电荷,电荷密度与应力成线性关系 D = dT。',
+  '逆压电效应': '电能 → 机械能:电场使晶体在某些方向上产生应变,S = dE;可使晶体谐振。',
+  '电致伸缩': '任何电介质在电场下都会形变,应变正比于 E²,一般很小;个别材料(如 PZN 陶瓷)很大。',
+  '压电应变常量': 'd,单位 C/N(= m/V),是三阶张量,联系电位移(电学量)和应力(力学量)。',
+  '机械品质因数': 'Q_m = 2πW_m/ΔW_m,压电振子谐振时振动一周储存与消耗的机械能之比,反映机械损耗。',
+  '机电耦合系数': 'K,K² = 转换出的机械(电)能/输入的电(机械)能,是压电材料机电转换能力的量度,不含损耗。',
+  '热释电性': '温度变化引起晶体自发极化改变,在表面出现电荷的性质(又称热电性、焦电性)。',
+  '极轴': '晶体中唯一的轴,两端性质不同,且不能通过对称操作与其他晶向重合;热释电体必须有极轴。',
+  '自发极化': '无外电场时晶体已存在的极化,源于离子位置的变化(如氧八面体中离子偏离中心)。',
+  '铁电体': '具有自发极化且电偶极矩能在外电场下改变取向(甚至反转)的晶体;不一定含“铁”,因电滞回线与铁磁体磁滞回线相似得名。',
+  '电滞回线': 'P–E 关系呈回线,双值;参量:饱和极化 P_s、剩余极化 P_r、矫顽电场 E_c。',
+  '居里温度': 'T_c,铁电性消失的温度(罗息盐 24℃,BaTiO₃ 120℃)。',
+  '电畴': '铁电体中自发极化方向一致的小区域;畴间边界称畴壁(180°、90° 等)。整体均匀极化会引起很高的退极化场,所以晶体分畴。',
+  '软模': '位移式铁电体铁电相的起源可由某个晶格振动模的频率随温度趋零来理解(书只点到)。'
+};
+$('gloss').innerHTML = Object.entries(GL).map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('');
+const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) { const t = el.dataset.t; tip.innerHTML = `<b>${t}</b><br>${GL[t] || ''}`; tip.hidden = false; const r = el.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight; let x = Math.min(window.innerWidth - tw - 12, Math.max(12, r.left)); let y = r.bottom + 6; if (y + th > window.innerHeight - 8) y = r.top - th - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tipFor = el; }
+document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el) showTip(el); });
+document.addEventListener('mouseout', e => { const el = e.target.closest('.term'); if (el && tipFor === el) { tip.hidden = true; tipFor = null; } });
+document.addEventListener('click', e => { const el = e.target.closest('.term'); if (el) { if (tipFor === el && !tip.hidden) { tip.hidden = true; tipFor = null; } else showTip(el); } else if (!e.target.closest('.tip')) { tip.hidden = true; tipFor = null; } });
+
+const T = (w, l) => `<span class="term" data-t="${w}">${l || w}</span>`;
+/* ================= 画布工具 ================= */
+let C = {};
+const VARS = ['bg','surface','surface-2','ink','muted','line','accent','atom','pos','neg','wave','c1','c2','c3','gap','grid','tick','pill','canvas','f-ui','f-num'];
+function readColors() { const cs = getComputedStyle(document.documentElement); VARS.forEach(v => C[v] = cs.getPropertyValue('--' + v).trim()); }
+const cvs = {}; let dpr = 1;
+function setup(id) { const c = $(id); cvs[id] = { c, g: c.getContext('2d'), w: 0, h: 0 }; new ResizeObserver(() => { const r = c.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); Object.assign(cvs[id], { w: r.width, h: r.height }); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }).observe(c.parentElement); }
+['cvA', 'cvB'].forEach(setup);
+function begin(id) { const o = cvs[id]; o.g.setTransform(dpr, 0, 0, dpr, 0, 0); o.g.clearRect(0, 0, o.w, o.h); return o; }
+function arrow(g, x1, y1, x2, y2, col, lw = 2.2) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), hs = Math.min(9, L * .45);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - Math.cos(a) * hs * .8, y2 - Math.sin(a) * hs * .8); g.stroke();
+  g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .45) * hs, y2 - Math.sin(a - .45) * hs); g.lineTo(x2 - Math.cos(a + .45) * hs, y2 - Math.sin(a + .45) * hs); g.closePath(); g.fill();
+}
+function pill(g, txt, x, y, col, align = 'center', size = 12) {
+  g.font = `600 ${size}px ${C['f-ui']}`; const tw = g.measureText(txt).width + 10, h = size + 7;
+  const x0 = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;
+  g.fillStyle = C.pill; g.beginPath(); g.roundRect ? g.roundRect(x0, y - h / 2, tw, h, 4) : g.rect(x0, y - h / 2, tw, h); g.fill();
+  g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x0 + 5, y + .5);
+}
+function txt(g, s, x, y, col, size = 12, align = 'center', base = 'middle', weight = 500) { g.font = `${weight} ${size}px ${C['f-ui']}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+// 通用坐标系
+function axes(g, W, H, o) {
+  const { x0, x1, y0, y1, L = 46, R = 14, T = 14, B = 30, xl = '', yl = '', xt = null } = o;
+  const pw = W - L - R, ph = H - T - B, X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + ph - (y - y0) / (y1 - y0) * ph;
+  g.strokeStyle = C.grid; g.lineWidth = 1; g.font = `10.5px ${C['f-num']}`; g.fillStyle = C.muted;
+  const ys = niceStep((y1 - y0) / 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillText(+y.toFixed(2) + '', L - 5, Y(y)); }
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  if (xt) xt.forEach(([v, s]) => { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(s, X(v), T + ph + 5); });
+  else { const xs = niceStep((x1 - x0) / 6); for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) { g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + ph); g.stroke(); g.fillText(+x.toFixed(2) + '', X(x), T + ph + 5); } }
+  g.strokeStyle = C.tick; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+  g.fillStyle = C.muted; g.font = `11px ${C['f-ui']}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(yl, L + 5, T + 2);
+  g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(xl, L + pw - 4, T + ph - 3);
+  return { X, Y, L, T, pw, ph };
+}
+function curve(g, fn, a, b, X, Y, col, lw = 2, dash = [], n = 300) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = fn(x); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); } g.stroke(); g.setLineDash([]); }
+
+
+const P = { t: 0, T1: 10, T2: 0, T3: 10, T4: 0, T5: 0, T6: 0, Ea2: 0.8, ty2: 1, k2r: 3, F3: 10, Q4: 50, K4: 0.3, f4: 1.0, p5: 3, r5: 1, A5: 1, Ea6: 1.6, Ec6: 0.6, w6: 0.25, T7: 0.5, E7: 0, Tt8: 0.5, pg9: 6 };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3), f0 = v => (+v).toFixed(0);
+const g0 = document.createElement('canvas').getContext('2d');
+function alpha(col, a) { g0.fillStyle = col; const c = g0.fillStyle; if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; } return c.replace(/rgba?\(([^)]*)\)/, (m, s) => `rgba(${s.split(',').slice(0, 3).join(',')},${a})`); }
+function dot(g, x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function ln(g, x1, y1, x2, y2, col, lw = 1.5, dash = []) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
+function poly(g, pts, col, lw = 1.5, close = false, fill = null, dash = []) { if (!pts.length) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (col) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); } }
+const sci = v => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / Math.pow(10, e); return Math.abs(e) < 3 ? (+v.toPrecision(3)) + '' : m.toFixed(2) + '×10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
+const STEPS = [];
+
+/* ===================== ① 正压电 ===================== */
+const DQ = { d11: 2.31, d12: -2.31, d14: 0.73, d25: -0.73, d26: -4.62 };   // pC/N,α-石英的典型数量级
+function Dq() { const D1 = DQ.d11 * P.T1 + DQ.d12 * P.T2 + 0 * P.T3 + DQ.d14 * P.T4, D2 = DQ.d25 * P.T5 + DQ.d26 * P.T6, D3 = 0; return [D1, D2, D3]; }
+STEPS.push({ tab: ['① 正压电效应', 'D = d·T(α-石英)'], aT: 'α-石英晶体的正压电实验:沿 x、y、z 加应力,看哪个面出现电荷', aS: '顶视图。左右两面是 x 方向电极,上下两面是 y 方向电极。蓝/红 = 束缚电荷符号,颜色深浅 ∝ 电荷密度。沿 z 加力任何面都没有电荷:d₁₃ = 0', bT: '电位移分量 D₁、D₂、D₃(μC/m²)', bS: '数值用 α-石英 d 的典型量级(d₁₁ ≈ 2.3 pC/N,d₁₄ ≈ 0.73 pC/N;压强单位 MPa → μC/m²)。重点是哪些分量为零,而不是绝对值',
+  enter() { P.T1 = 10; P.T2 = 0; P.T3 = 10; P.T4 = 0; P.T5 = 0; P.T6 = 0; syncCtl(); },
+  ctl: [['T1', 'T₁(x 向正应力)/ MPa', -20, 20, 0.5, f1], ['T2', 'T₂(y 向)/ MPa', -20, 20, 0.5, f1], ['T3', 'T₃(z 向)/ MPa', -20, 20, 0.5, f1], ['T4', 'T₄(yz 切)/ MPa', -20, 20, 0.5, f1], ['T5', 'T₅(zx 切)/ MPa', -20, 20, 0.5, f1], ['T6', 'T₆(xy 切)/ MPa', -20, 20, 0.5, f1]],
+  btn: [['只加 T₁', () => { P.T1 = 10; P.T2 = P.T3 = P.T4 = P.T5 = P.T6 = 0; syncCtl(); }], ['只加 T₂', () => { P.T2 = 10; P.T1 = P.T3 = P.T4 = P.T5 = P.T6 = 0; syncCtl(); }], ['只加 T₃', () => { P.T3 = 10; P.T1 = P.T2 = P.T4 = P.T5 = P.T6 = 0; syncCtl(); }]],
+  lesson() { const [D1, D2, D3] = Dq(); return `<h3>① ${T('正压电效应')}:一个典型的实验(3.4.1)</h3>
+<p>1880 年居里兄弟(P. Curie、J. Curie)发现,对 α-石英单晶在一些特定方向上加力,在力的垂直平面上出现正负束缚电荷,后称${T('压电效应')}。已知压电体超过千种,可以是晶体、多晶体(压电陶瓷)、聚合物、生物体(如骨骼)。晶体受机械力后某些方向表面产生束缚电荷、电荷密度与应力成线性,称为正压电效应(机械能→电能),早已用于测力传感器。</p>
+<p>书中的实验:在 α-石英不同方向上镀电极,接冲击检流计测荷电量。<b>(1)</b> x 向受正应力 T₁:x 向电极面表面电荷密度 σ₁ = d₁₁T₁,SI 下表面电荷密度等于电位移,所以 D₁ = d₁₁T₁(3.46),d₁₁ 称${T('压电应变常量')};<b>(2)</b> y 向加 T₂,测 x 面:D₁ = d₁₂T₂(3.47);<b>(3)</b> z 向加 T₃,检流计无反应:D₁ = d₁₃T₃ = 0(3.48),即 d₁₃ = 0;<b>(4)</b> 切应力 T₄(yz 面)、T₅(zx 面)、T₆(xy 面):D₁ = d₁₄T₄(3.49),d₁₅ = d₁₆ = 0(3.50)。合起来 D₁ = d₁₁T₁ + d₁₂T₂ + d₁₄T₄(3.51);y 面:D₂ = d₂₅T₅ + d₂₆T₆(3.52);z 面:D₃ = 0(3.53)。<b>无论在哪个方向施力,z 向电极面上都没有压电效应。</b></p>
+<p>写成统一形式 D_m = Σ_j d_mjT_j(3.54),用爱因斯坦求和约定即 D_m = d_mjT_j(3.56),m = 1,2,3,j = 1,…,6;压电应变常量是方向性的<b>三阶张量</b>(3³ = 27 个分量,用简化脚标成 18 个),α-石英因对称性只有 d₁₁、d₁₂、d₁₄、d₂₅、d₂₆ 非零。若以应变 S 为自变量:D_m = e_miS_i(3.57),e 称压电应力常量。</p>
+<div class="eq">D₁ = d₁₁T₁ + d₁₂T₂ + d₁₄T₄ = <b>${f2(D1)}</b> μC/m²;D₂ = d₂₅T₅ + d₂₆T₆ = <b>${f2(D2)}</b>;D₃ = <b>0</b>(无论 T₃ 多大)
+石英的 d 矩阵:[d₁₁ d₁₂ 0 d₁₄ 0 0 ; 0 0 0 0 d₂₅ d₂₆ ; 0 0 0 0 0 0],另有 d₁₂ = −d₁₁(本页取 −2.31)、d₂₅ = −d₁₄、d₂₆ = −2d₁₁ 的对称关系(由晶体对称性,属经典结论,书未写出)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, [D1, D2] = Dq(), cx = W / 2, cy = H / 2, hw = W * 0.2, hh = H * 0.22, sx = clamp(P.T1 / 40, -0.5, 0.5), sy = clamp(P.T2 / 40, -0.5, 0.5); const w = hw * (1 - sx * 0.3), h = hh * (1 - sy * 0.3); g.fillStyle = alpha(C.muted, 0.18); g.fillRect(cx - w, cy - h, 2 * w, 2 * h); g.strokeStyle = C.muted; g.lineWidth = 2; g.strokeRect(cx - w, cy - h, 2 * w, 2 * h); const ch = (v, col0) => { const a = clamp(Math.abs(v) / 20, 0, 1); return v > 0 ? alpha(C.gap, 0.15 + 0.7 * a) : alpha(C.accent, 0.15 + 0.7 * a); }; g.fillStyle = ch(D1); g.fillRect(cx + w, cy - h, 12, 2 * h); g.fillStyle = ch(-D1); g.fillRect(cx - w - 12, cy - h, 12, 2 * h); g.fillStyle = ch(D2); g.fillRect(cx - w, cy - h - 12, 2 * w, 12); g.fillStyle = ch(-D2); g.fillRect(cx - w, cy + h, 2 * w, 12); if (Math.abs(P.T1) > 0.1) { const s = Math.sign(P.T1); arrow(g, cx - w - 50, cy, cx - w - 14, cy, C.c3, 3 * Math.min(2, 0.5 + Math.abs(P.T1) / 15)); arrow(g, cx + w + 50, cy, cx + w + 14, cy, C.c3, 3); } if (Math.abs(P.T2) > 0.1) { arrow(g, cx, cy - h - 50, cx, cy - h - 16, C.c3, 3); arrow(g, cx, cy + h + 50, cx, cy + h + 16, C.c3, 3); } txt(g, `x 面: ${D1 > 0.05 ? '右+/左−' : D1 < -0.05 ? '右−/左+' : '无电荷'}`, cx, H - 12, C.ink, 12.5, 'center'); txt(g, `y 面: ${D2 > 0.05 ? '上+/下−' : D2 < -0.05 ? '上−/下+' : '无电荷'}`, cx, 14, C.ink, 12.5, 'center'); txt(g, 'z 轴(垂直纸面)', cx, cy, alpha(C.muted, 0.9), 12, 'center'); txt(g, `T₃ = ${P.T3} MPa 沿 z → 不产生电荷`, W - 8, H - 12, C.muted, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, D = Dq(), m = Math.max(5, ...D.map(Math.abs)) * 1.2, ax = axes(g, W, H, { x0: 0, x1: 3, y0: -m, y1: m, xl: '', yl: 'D / μC·m⁻²' }); D.forEach((v, i) => { const x = ax.X(0.5 + i); g.fillStyle = alpha(v > 0 ? C.gap : C.accent, 0.8); g.fillRect(x - 28, Math.min(ax.Y(0), ax.Y(v)), 56, Math.abs(ax.Y(v) - ax.Y(0))); txt(g, 'D' + (i + 1), x, ax.T + ax.ph + 14, C.ink, 12.5, 'center'); txt(g, f2(v), x, ax.Y(v) + (v >= 0 ? -5 : 14), C.ink, 12, 'center'); }); }
+});
+
+/* ===================== ② 逆压电与电致伸缩 ===================== */
+STEPS.push({ tab: ['② 逆压电 · 电致伸缩', 'S = dE  vs  S ∝ E²'], aT: '同一个交变电场下:压电晶体伸缩随 E 变号;电致伸缩只伸不缩(∝E²)', aS: '(竖直方向的相对应变,夸大显示。)蓝:压电体,S = dE,E 反向则缩短;橙:电致伸缩体,S = ME²,无论 E 正负都伸长,频率加倍', bT: '应变–电场曲线(书图 3.11)', bS: '压电:一条过原点的直线(蝴蝶形是铁电体,见后);电致伸缩:抛物线。个别电致伸缩陶瓷(如 PZN)应变量与压电陶瓷相当,所以有使用价值',
+  enter() { P.Ea2 = 0.8; syncCtl(); },
+  ctl: [['Ea2', '电场振幅 E₀(相对)', 0, 1, 0.01, f2]],
+  btn: [],
+  lesson() { return `<h3>② ${T('逆压电效应')}与${T('电致伸缩')}(3.4.1.2)</h3>
+<p>用应力作用于 α-石英产生束缚电荷;反过来以电场作用,则在相关方向产生应变,且在一定范围内与所加电场成线性,这种由电能转变为机械能的过程称逆压电效应:S_i = d_niE_n(3.59),或 T_j = e_njE_n(3.60),矩阵形式 S = dᵀE,T = eᵀE(3.63);逆压电的常量矩阵是正压电常量矩阵的转置。逆压电效应使晶体在频率与固有谐振频率一致的电场下产生机械谐振(下一步)。</p>
+<p><b>电致伸缩</b>:任何电介质在外电场下都会发生尺寸变化,应变正比于电压(场)的<b>平方</b>。对一般电介质这个应变太小可忽略,只有个别材料(如锌铌酸铅 PZN 陶瓷)的电致伸缩应变较大,有工程价值。形象的区分见右图:压电是线性、可反号的;电致伸缩是二次、只伸不缩。因为电致伸缩 ∝ E²,所以它不需要晶体缺少对称中心——所有电介质都有。</p>
+<div class="eq">E(t) = E₀ sin ωt:压电 S ∝ sin ωt(频率 ω);电致伸缩 S ∝ sin²ωt = (1 − cos2ωt)/2(频率 2ω,平均不为零)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, E = P.Ea2 * Math.sin(P.t * 2.2), cx1 = W * 0.27, cx2 = W * 0.73, base = H * 0.78, h0 = H * 0.35, sp = h0 * 0.35 * E, se = h0 * 0.35 * P.Ea2 * E * E * 1.6; const blk = (cx, h, col, lab) => { g.fillStyle = alpha(col, 0.35); g.fillRect(cx - 38, base - h, 76, h); g.strokeStyle = col; g.lineWidth = 2.5; g.strokeRect(cx - 38, base - h, 76, h); txt(g, lab, cx, base + 18, col, 13, 'center'); }; blk(cx1, h0 + sp, C.accent, '压电体 S = dE'); blk(cx2, h0 + se, C.c3, '电致伸缩 S ∝ E²'); ln(g, cx1 - 55, base - h0, cx1 + 55, base - h0, alpha(C.muted, 0.6), 1, [4, 3]); ln(g, cx2 - 55, base - h0, cx2 + 55, base - h0, alpha(C.muted, 0.6), 1, [4, 3]); txt(g, `E = ${E.toFixed(2)}`, W / 2, 20, E >= 0 ? C.gap : C.accent, 14, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -1, x1: 1, y0: -1, y1: 1, xl: 'E / E₀', yl: 'S(相对)' }); curve(g, E => E, -1, 1, ax.X, ax.Y, C.accent, 3, [], 40); curve(g, E => E * E, -1, 1, ax.X, ax.Y, C.c3, 3, [], 80); const E = P.Ea2 * Math.sin(P.t * 2.2); dot(g, ax.X(E), ax.Y(E), 6, C.accent); dot(g, ax.X(E), ax.Y(E * E), 6, C.c3); txt(g, '压电:线性', ax.X(0.95), ax.Y(0.85), C.accent, 12, 'right'); txt(g, '电致伸缩:抛物线', ax.X(0.95), ax.Y(0.25), C.c3, 12, 'right'); }
+});
+
+/* ===================== ③ 压电性产生的原因 ===================== */
+STEPS.push({ tab: ['③ 为什么需要无对称中心', '正负电荷重心错位'], aT: '一维离子链:压缩时正、负电荷重心是否分离', aS: '蓝 = 负离子,橙 = 正离子。短键硬、长键软(比值 k₂/k₁)。比值 = 1 → 对称(有对称中心)→ 压缩时各键同样缩短,重心仍重合,无偶极矩;比值 > 1 → 无对称中心 → 软键多压缩,重心错位,产生净偶极矩', bT: '每个晶胞产生的偶极矩 p 与 k₂/k₁', bS: 'p = q(Δ₂ − Δ₁)/2 的符号随压缩/拉伸反号;k₂ = k₁ 处 p = 0。这就是“没有对称中心才可能有压电性”的最简图像',
+  enter() { P.k2r = 3; P.F3 = 10; syncCtl(); },
+  ctl: [['k2r', '软键/硬键 k₂/k₁(硬键为 1)', 1, 8, 0.1, f1], ['F3', '压缩力 F(负 = 拉伸)', -20, 20, 0.5, f1]],
+  btn: [],
+  lesson() { const k1 = 1, k2 = 1 / P.k2r, d1 = P.F3 / (100 * k1), d2 = P.F3 / (100 * k2) * (k1 / k1), p = (d2 - d1) / 2; return `<h3>③ 晶体压电性产生的原因(3.4.1.3)</h3>
+<p>α-石英属离子晶体三方晶系、无中心对称的 32 点群。三个硅离子和六个氧离子配置在晶胞上,每个氧离子带 2 个负电荷、每个硅离子带 4 个正电荷,晶格总体电中性。把应力下最强束缚电荷出现的方向称电轴(α-石英的 x 轴),z 轴是光轴(光沿此轴无双折射)。书中用结构投影图解释:沿 x 压缩,硅离子 1 挤入氧离子 2、6 之间,氧离子 4 挤入硅离子 3、5 之间,表面 A 出现负电、B 出现正电(<b>纵向压电效应</b>);沿 y 压缩,电极 C、D 无电荷,A、B 面出现电荷但符号与前者相反(<b>横向压电效应</b>);沿 z 压缩或拉伸,正负电荷重心始终重合,表面无电荷。</p>
+<p><b>一般道理</b>:正压电效应的直接作用是力使晶体产生应变、改变原子的相对位置,产生束缚电荷表明出现了<b>净电偶极矩</b>。若晶体结构有对称中心,只要作用力没破坏它,正负电荷的对称排列就不变,总电矩为零,不会有压电效应;所以必须无对称中心。上方的一维模型把这件事做成了最简算例。但是,没有对称中心的晶体不一定有压电性:压电体首先必须是电介质(至少有半导体性质),且结构里必须有带正负电荷的质点——<b>压电体必须是离子晶体或由离子团组成的分子晶体</b>。</p>
+<div class="eq">k₂/k₁ = ${f1(P.k2r)},F = ${P.F3}:两种键压缩量 Δ₁ = ${f3(d1)},Δ₂ = ${f3(d2)} → p = q(Δ₂−Δ₁)/2 = <b>${f3(p)}</b> q·单位 ${P.k2r === 1 ? '(对称,p = 0)' : ''}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, k1 = 1, k2 = 1 / P.k2r, d1 = P.F3 / 100 / k1, d2 = P.F3 / 100 / k2, nC = 5, a = W / (nC * 2.6), y = H * 0.45; let x = 30; const xs = [], cs = []; for (let c = 0; c < nC; c++) { xs.push(x); cs.push(-1); x += a * 1 * (1 - d1 * 4); xs.push(x); cs.push(1); x += a * 1.6 * (1 - d2 * 4); } xs.forEach((xx, i) => { dot(g, xx, y, 9, cs[i] > 0 ? C.c3 : C.accent); }); for (let i = 0; i < xs.length - 1; i++) ln(g, xs[i], y, xs[i + 1], y, i % 2 ? alpha(C.muted, 0.6) : C.ink, i % 2 ? 2 : 4); const cn = xs.filter((_, i) => cs[i] < 0).reduce((a, b) => a + b, 0) / nC, cp = xs.filter((_, i) => cs[i] > 0).reduce((a, b) => a + b, 0) / nC; ln(g, cn, y + 28, cn, y + 55, C.accent, 3); ln(g, cp, y + 28, cp, y + 55, C.c3, 3); txt(g, '负电荷重心', cn, y + 72, C.accent, 12, 'center'); txt(g, '正电荷重心', cp, y + 90, C.c3, 12, 'center'); pill(g, `重心间距 ${(cp - cn).toFixed(1)} px${Math.abs(P.k2r - 1) < 0.01 ? '(对称:仅整体平移)' : ''}`, W / 2, 24, C.muted, 'center', 12); const a0 = xs.length ? 0 : 0; arrow(g, 10, y - 40, 24, y - 40, C.c3, 3); arrow(g, W - 10, y - 40, W - 24, y - 40, C.c3, 3); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 1, x1: 8, y0: -0.2, y1: 0.2, xl: 'k₂/k₁', yl: 'p / (q·晶胞)' }); [-20, -10, 10, 20].forEach(F => curve(g, r => (F / 100 * r - F / 100) / 2, 1, 8, ax.X, ax.Y, F === P.F3 ? C.accent : alpha(C.muted, 0.6), F === P.F3 ? 3 : 1.4, [], 30)); curve(g, r => (P.F3 / 100 * r - P.F3 / 100) / 2, 1, 8, ax.X, ax.Y, C.accent, 3, [], 30); dot(g, ax.X(P.k2r), ax.Y((P.F3 / 100 * P.k2r - P.F3 / 100) / 2), 7, C.c3); ln(g, ax.X(1), ax.T, ax.X(1), ax.T + ax.ph, alpha(C.muted, 0.7), 1.2, [5, 3]); txt(g, 'k₂ = k₁:有对称中心', ax.X(1.1), ax.T + 14, C.muted, 11.5, 'left'); }
+});
+
+/* ===================== ④ 压电参量 ===================== */
+function resp4(f, Q, K) { const fr = 1, w = f / fr, d = 1 / Q; return 1 / Math.sqrt(Math.pow(1 - w * w, 2) + Math.pow(w * d, 2)); }
+STEPS.push({ tab: ['④ Q_m 与机电耦合 K', '谐振 · 损耗 · 转换能力'], aT: '压电振子在其谐振频率 f_r 附近:振幅峰越尖,机械品质因数 Q_m 越高', aS: '纵轴为振幅(相对)。Q_m = 2πW_m/ΔW_m:振动一周储存的机械能与消耗的机械能之比;峰的半高宽 ≈ f_r/Q_m。取 f_r = 1(归一)', bT: '机电耦合系数 K:输入电能的多大一份被转成机械能', bS: 'K² = 逆压电转换的机械能/输入电能。它不含损耗(理想弹性/介电储能);K 大的材料换能能力强,不同材料的 K 可以直接比较',
+  enter() { P.Q4 = 50; P.K4 = 0.3; syncCtl(); },
+  ctl: [['Q4', '机械品质因数 Q_m', 5, 1000, 5, f0], ['K4', '机电耦合系数 K', 0.02, 0.7, 0.01, f2]],
+  btn: [['铅系陶瓷(Q_m 小,K 大)', () => { P.Q4 = 70; P.K4 = 0.55; syncCtl(); }], ['石英(Q_m 极高,K 小)', () => { P.Q4 = 1000; P.K4 = 0.1; syncCtl(); }]],
+  lesson() { const K2 = P.K4 * P.K4, fa = Math.sqrt(1 / (1 - K2)); return `<h3>④ 压电材料的表征参数(3.4.1.4)</h3>
+<p>除电容率、介质损耗角正切(电学品质因数 Q_e)、击穿强度、压电常量外,还有描述弹性谐振时力学性能的<b>${T('机械品质因数')} Q_m</b>和描述谐振时机械能与电能转换的<b>${T('机电耦合系数')} K</b>。</p>
+<p><b>Q_m</b>:谐振换能器、标准频率振子等器件利用压电晶片(或极化过的压电陶瓷片)的谐振效应:输入电场的频率与晶片机械谐振频率 f_r 一致时,逆压电效应使晶片机械谐振,这样的晶片称压电振子。谐振时仍有内耗(机械损耗),使材料发热、性能下降;反映损耗程度的参数是 Q_m = 2πW_m/ΔW_m(3.64),W_m 为振动一周单位体积储存的机械能,ΔW_m 为一周内消耗的机械能。不同材料、不同振动模式 Q_m 不同,不特别说明时指薄圆片径向振动模式。</p>
+<p><b>K</b>:综合反映压电材料性能。K² = 逆压电转换的机械能/输入的电能 = 正压电转换的电能/输入的机械能(3.65)。K 是机械能与电能相互转换能力的量度,<b>并不代表转换效率</b>——没有考虑能量损失。由于储存的机械能与振子形状和振动模式有关,不同模式有不同名称:薄圆片径向伸缩振动是平面机电耦合系数 K_p,长方片厚度切变振动是 K₁₅(图 3.13)。通过测 K 可以确定弹性、介电、压电参量,且介电常数和弹性常数差异很大的材料,K 也可直接比较。工程上还要了解频率常数、老化(经时稳定性)和温度稳定性。</p>
+<div class="eq">Q_m = ${P.Q4}:半高宽 Δf ≈ f_r/Q_m = ${f3(1 / P.Q4)} f_r;一周损耗占储能 ${(100 * 2 * PI / P.Q4).toFixed(1)} %(由定义 ΔW/W = 2π/Q_m)
+K = ${f2(P.K4)}:K² = ${f2(K2)} → 输入电能的 ${(100 * K2).toFixed(0)} % 可转为机械能(理想);常用的阻抗法关系 K² ≈ 1 − (f_r/f_a)² → f_a ≈ ${f3(fa)} f_r(这是通用的经验关系,书中未写)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0.5, x1: 1.5, y0: 0, y1: 1.1, xl: 'f / f_r', yl: '振幅(相对峰值)' }), pk = resp4(1, P.Q4); curve(g, f => Math.min(1.1, resp4(f, P.Q4) / pk), 0.5, 1.5, ax.X, ax.Y, C.accent, 3.4, [], 400); ln(g, ax.X(1 - 0.5 / P.Q4), ax.Y(0.707), ax.X(1 + 0.5 / P.Q4), ax.Y(0.707), C.c3, 3); txt(g, 'Δf ≈ f_r/Q_m', ax.X(1.02 + 0.5 / P.Q4), ax.Y(0.707), C.c3, 12, 'left'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, K2 = P.K4 * P.K4, x0 = 40, wd = W - 80, y = H * 0.35; g.fillStyle = alpha(C.muted, 0.2); g.fillRect(x0, y, wd, 40); g.fillStyle = alpha(C.c2, 0.75); g.fillRect(x0, y, wd * K2, 40); txt(g, `输入电能 100%`, x0, y - 8, C.ink, 12, 'left'); txt(g, `转成机械能 K² = ${(100 * K2).toFixed(0)}%`, x0 + wd * K2 / 2, y + 26, C.ink, 12.5, 'center'); g.fillStyle = alpha(C.muted, 0.2); g.fillRect(x0, y + 90, wd, 40); g.fillStyle = alpha(C.c3, 0.75); g.fillRect(x0, y + 90, wd * 2 * PI / P.Q4 > wd ? wd : wd * (2 * PI / P.Q4), 40); txt(g, '机械储能 W_m(100%) 每周被损耗', x0, y + 82, C.ink, 12, 'left'); txt(g, `ΔW/W = 2π/Q_m = ${(100 * 2 * PI / P.Q4).toFixed(1)}%`, x0 + 6, y + 116, C.ink, 12.5, 'left'); }
+});
+
+/* ===================== ⑤ 热释电 ===================== */
+STEPS.push({ tab: ['⑤ 热释电性', 'p = ∂P_s/∂T'], aT: '电气石加热:自发极化改变,屏蔽电荷失去平衡,两端显出电荷', aS: '极轴方向。平时自发极化的表面束缚电荷被吸附的空气电荷屏蔽(灰)。升温使 P_s 减小,屏蔽电荷多余的部分显现为“自由”电荷(蓝/橙),可用坤特法吸附硫磺粉(黄)和铅丹粉(红)显示', bT: '加热过程:温度变化率与热释电电流', bS: 'i = pA·dT/dt:温度不变就没有电流(稳态不输出)。红外探测器因此只对“变化”的辐射敏感,常配斩波器',
+  enter() { P.p5 = 3; P.r5 = 1; P.A5 = 1; syncCtl(); },
+  ctl: [['r5', '升温速率 dT/dt(相对)', -2, 2, 0.05, f2], ['p5', '热释电常量 p(相对)', 0.5, 6, 0.1, f1]],
+  btn: [],
+  lesson() { return `<h3>⑤ ${T('热释电性')}(3.4.2)</h3>
+<p>一些晶体除应力引起压电效应外,温度改变也能使电极化强度变化,这就是热释电性(亦称热电性、焦电性)。经典实验——坤特法:取电气石 (Na,Ca)(Mg,Fe)₃B₃Al₆Si₆(O,OH,F)₃₁,均匀加热的同时,让硫磺粉和铅丹粉的混合物经筛孔喷向晶体,结果一端变黄、一端变红:电气石是三方晶系 3m 点群,结构上只有唯一的三次转轴,具有${T('自发极化')};没加热时,自发极化的电偶极矩完全被吸附的空气中电荷屏蔽;加热时温度变化使自发极化改变,屏蔽电荷失去平衡,于是一端正电荷吸引硫磺粉(黄),另一端吸引铅丹粉(红)。没有在加热过程中,喷粉不会出现两种颜色。</p>
+<p><b>产生条件</b>:热释电晶体一定具有自发极化,结构上有${T('极轴')}(晶体唯一的轴,两端性质不同,不能被对称操作与其他方向重合);所以有对称中心的晶体不可能有热释电性,这点与压电体一样,但<b>有压电性的晶体不一定有热释电性</b>:压电效应时机械应力引起正负电荷重心相对位移,不同方向位移大小一般不等,出现净偶极矩;而温度变化时晶体各向同时膨胀,在对称方向上膨胀系数必相等,正负电荷重心的位移也相等,重合状态不变——例如 α-石英受热后三个轴向的电荷重心位移相等,总电矩不变,故无热释电性。</p>
+<p><b>表征</b>:电场 E 沿极轴,D = ε₀E + (P_s + P_诱) = P_s + εE(3.68),E 恒定时对 T 微分:∂D/∂T = ∂P_s/∂T + E∂ε/∂T(3.69),令 p = ∂P_s/∂T 为热释电常量,综合热释电系数 P_g = p + E∂ε/∂T(3.71)。聚合物(PVDF 等,1968 年才发现压电性)中也称焦电性:p = (1/A)(∂P_s/∂T)_{X,E}。典型应用:红外探测传感器。</p>
+<div class="eq">Δ P_s = pΔT;电流 i = pA dT/dt:当前 dT/dt = ${f2(P.r5)},p = ${f1(P.p5)} → i = <b>${f2(P.p5 * P.r5)}</b>(相对)${P.r5 === 0 ? '(温度恒定 → i = 0)' : ''}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, x0 = W * 0.2, x1 = W * 0.8, y0 = H * 0.3, y1 = H * 0.7, Ts = P.r5 * Math.sin(P.t * 1.1), dP = -Ts * P.p5 * 0.12; g.fillStyle = alpha(C.muted, 0.15); g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeStyle = C.muted; g.lineWidth = 2; g.strokeRect(x0, y0, x1 - x0, y1 - y0); arrow(g, W * 0.5, y1 - 8, W * 0.5, y0 + 8, alpha(C.ink, 0.5), 2); txt(g, 'P_s(极轴)', W * 0.5 + 6, H * 0.5, C.muted, 12, 'left'); const ps = 1 + dP * 0.5, nb = 6; for (let i = 0; i < nb; i++) { const x = x0 + 20 + i * (x1 - x0 - 40) / (nb - 1); txt(g, '+', x, y0 - 2, alpha(C.gap, 0.4), 14, 'center', 'bottom'); txt(g, '−', x, y1 + 2, alpha(C.accent, 0.4), 14, 'center', 'top'); txt(g, '−', x, y0 - 18, alpha(C.muted, 0.6), 12, 'center', 'bottom'); txt(g, '+', x, y1 + 18, alpha(C.muted, 0.6), 12, 'center', 'top'); } const free = clamp(dP * 1.8, -1, 1); for (let i = 0; i < nb; i++) { const x = x0 + 20 + i * (x1 - x0 - 40) / (nb - 1); if (free > 0.05) { dot(g, x, y0 - 28, 6 * free + 2, '#f0d000'); dot(g, x, y1 + 28, 6 * free + 2, '#d03030'); } else if (free < -0.05) { dot(g, x, y0 - 28, 6 * -free + 2, '#d03030'); dot(g, x, y1 + 28, 6 * -free + 2, '#f0d000'); } } txt(g, free > 0.05 ? '上端黄(硫磺粉)/ 下端红(铅丹)' : free < -0.05 ? '冷却:颜色反过来' : '温度不变:无显示', W / 2, H - 8, C.ink, 12.5, 'center'); txt(g, `T 变化率 ∝ ${(-Ts).toFixed(2)}`, W / 2, 16, C.muted, 12, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 2 * PI, y0: -3, y1: 3, xl: '时间(一个周期)', yl: 'T(相对)/ i(相对)' }); const r = P.r5; curve(g, u => r * Math.sin(u) / 1.1 * 1.1, 0, 2 * PI, ax.X, ax.Y, alpha(C.muted, 0.9), 2, [], 100); curve(g, u => P.p5 * r * Math.cos(u) * 0.35, 0, 2 * PI, ax.X, ax.Y, C.accent, 3, [], 100); const u = (P.t * 1.1) % TAU; dot(g, ax.X(u), ax.Y(P.p5 * r * Math.cos(u) * 0.35), 6, C.c3); txt(g, '灰:T(t)  蓝:热释电电流 ∝ dT/dt', ax.L + 6, ax.T + 14, C.muted, 11.5, 'left'); }
+});
+
+/* ===================== ⑥ 电滞回线 ===================== */
+const FE6 = { E: 0, Pp: -1.0, Pm: 0, hist: [], n: 0, Eprev: 0 };
+function Pbr(E, up) { return Math.tanh((E + (up ? -1 : 1) * P.Ec6) / P.w6) + 0.04 * E; }
+function stepFE6(dt) { const E = P.Ea6 * Math.sin(P.t * 1.4); const eps = 0.04; if (E > FE6.Eprev) FE6.Pp = Math.max(FE6.Pp, Pbr(E, true)); else FE6.Pp = Math.min(FE6.Pp, Pbr(E, false)); FE6.Eprev = E; FE6.E = E; FE6.hist.push([E, FE6.Pp]); if (FE6.hist.length > 300) FE6.hist.shift(); }
+STEPS.push({ tab: ['⑥ 电滞回线', 'P_s · P_r · E_c'], aT: '铁电体的 P–E 回线:同一个电场对应两个 P 值', aS: '点沿回线移动(自动扫 E)。OA:畴开始沿场方向长大;C:单畴饱和,再往上是线性,外推到 E = 0 得 P_s;下降到 E = 0 剩 P_r;反向 −E_c 时 P 归零。下方方块 = 电畴:朝上/朝下的比例', bT: '电畴投影:向上、向下的畴比例', bS: 'P = P_s(f↑ − f↓)。正向饱和时全部朝上;−E_c 附近朝下的畴迅速长大;回线所围面积 = 每周期的介电损耗',
+  enter() { P.Ea6 = 1.6; P.Ec6 = 0.6; P.w6 = 0.25; FE6.Pp = -1; FE6.hist = []; FE6.Eprev = 0; syncCtl(); },
+  ctl: [['Ea6', '电场振幅 E₀', 0.1, 3, 0.05, f2], ['Ec6', '矫顽场 E_c', 0.1, 1.5, 0.02, f2], ['w6', '翻转陡度 w', 0.05, 0.6, 0.01, f2]],
+  btn: [['小信号(线性区)', () => { P.Ea6 = 0.3; syncCtl(); }], ['饱和回线', () => { P.Ea6 = 2; syncCtl(); }]],
+  tick(dt) { stepFE6(dt); },
+  lesson() { const Ps = 1, Pr = Math.tanh(P.Ec6 / P.w6), eps = 0.0; return `<h3>⑥ 电滞回线与${T('铁电体')}(3.5.1.1)</h3>
+<p>前面介绍的电介质,极化强度随外加电场线性变化(线性电介质)。BaTiO₃ 等的极化强度随电场呈<b>非线性</b>(非线性电介质)。1920 年 Valasek 发现罗息盐(酒石酸钾钠 NaKC₄H₄O₆·4H₂O)的极化强度随外加电场的变化形成一条${T('电滞回线')},具有这种性质的晶体称铁电体。这种晶体不一定含“铁”,是因为电滞回线与铁磁体的磁滞回线相似。回线的重要参量:<b>饱和极化强度 P_s、剩余极化强度 P_r、矫顽电场 E_c</b>。回线说明铁电体具有自发极化,且自发极化的电偶极矩能在外电场作用下改变取向甚至反转,所以同一电场下极化强度有双值——原因就是存在电畴(下一步)。</p>
+<p>以单晶为例解释书中图 3.16:单晶极化强度只有沿某轴正、负两种可能,无外场时总电矩为零(能量最低)。加场后,沿场方向的畴扩展、变大,反向的变小,P 随 E 增加(OA 段);继续增大,电畴几乎全部沿场,形成类似单畴,P 饱和(C 处);再增加电场,P 与 E 呈线性增加(像单个弹性电偶极子),沿线性部分外推到 E = 0 得 P_s(自发极化强度)。电场自 C 处下降,P 减小,E = 0 时仍有 P_r;反向电场达到 −E_c(F 点)时 P_r 全部消失;继续增大反向电场,P 才反向直至反向饱和(G 处)。E_c 称矫顽电场强度。由于极化非线性,铁电体的介电常数不是恒定值,一般用 OA 在原点的斜率代表,所以<b>测介电常数时外电场应很小</b>。加热到${T('居里温度')}(罗息盐 24 ℃)以上,回线消失,说明铁电性存在是有条件的(温度、压力等)。有学者认为铁电体不一定要有完整的电滞回线,只要自发偶极矩可在场中改变方向即可。</p>
+<div class="eq">当前:E = ${f2(FE6.E)},P = ${f2(FE6.Pp)}(相对);P_s ≈ 1(线性外推),P_r ≈ ${f2(Pr)},E_c = ${f2(P.Ec6)}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -3, x1: 3, y0: -1.4, y1: 1.4, xl: 'E', yl: 'P / P_s' }); curve(g, E => Pbr(E, true), -3, 3, ax.X, ax.Y, alpha(C.accent, 0.35), 1.6, [], 200); curve(g, E => Pbr(E, false), -3, 3, ax.X, ax.Y, alpha(C.accent, 0.35), 1.6, [], 200); poly(g, FE6.hist.map(p => [ax.X(p[0]), ax.Y(p[1])]), C.accent, 3.4); dot(g, ax.X(FE6.E), ax.Y(FE6.Pp), 7, C.c3); [P.Ec6, -P.Ec6].forEach(e => ln(g, ax.X(e), ax.Y(-0.1), ax.X(e), ax.Y(0.1), C.gap, 3)); txt(g, 'E_c', ax.X(P.Ec6), ax.Y(0.25), C.gap, 12, 'center'); ln(g, ax.X(-3), ax.Y(1), ax.X(3), ax.Y(1), alpha(C.muted, 0.6), 1, [4, 3]); txt(g, 'P_s', ax.X(-2.9), ax.Y(1) - 4, C.muted, 11.5, 'left'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, f = (FE6.Pp / 1.04 + 1) / 2, fu = clamp(f, 0, 1), nx = 16, ny = 10, cw = (W - 40) / nx, ch = (H - 70) / ny; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const r = ((i * 7 + j * 13) % (nx * ny)) / (nx * ny), up = ((i * 0.618 + j * 0.382) % 1) < fu; g.fillStyle = alpha(up ? C.c3 : C.accent, 0.55); g.fillRect(20 + i * cw, 20 + j * ch, cw - 1.5, ch - 1.5); } txt(g, `↑ 橙 ${(100 * fu).toFixed(0)}%   ↓ 蓝 ${(100 * (1 - fu)).toFixed(0)}%`, W / 2, H - 14, C.ink, 13, 'center'); }
+});
+
+/* ===================== ⑦ 电畴 ===================== */
+const NX7 = 28, NY7 = 18, DM7 = { s: new Int8Array(NX7 * NY7).fill(1), M: 0 };
+function initDM7(rand) { for (let i = 0; i < NX7 * NY7; i++) DM7.s[i] = rand ? (Math.random() < 0.5 ? 1 : -1) : 1; }
+function stepDM7() { const Tr = P.T7, J = 1, h = P.E7 * 1.5, Tk = Tr * 2.27 * 1.0, lam = 0.9 / (NX7 * NY7); let M = 0; for (let i = 0; i < DM7.s.length; i++) M += DM7.s[i]; for (let k = 0; k < 600; k++) { const x = (Math.random() * NX7) | 0, y = (Math.random() * NY7) | 0, i = y * NX7 + x, s = DM7.s[i], nb = DM7.s[y * NX7 + (x + 1) % NX7] + DM7.s[y * NX7 + (x + NX7 - 1) % NX7] + DM7.s[((y + 1) % NY7) * NX7 + x] + DM7.s[((y + NY7 - 1) % NY7) * NX7 + x]; const dE = 2 * s * (J * nb + h) - 4 * 1.6 * s * (M / DM7.s.length); if (dE <= 0 || Math.random() < Math.exp(-dE / Math.max(0.05, Tk))) { DM7.s[i] = -s; M -= 2 * s; } } DM7.M = M / DM7.s.length; }
+STEPS.push({ tab: ['⑦ 电畴与畴壁', '分畴降低退极化能'], aT: '二维 Ising 模型模拟的电畴:温度在 T_c 以下自发分畴,以上无序', aS: '橙 = 极化向上,蓝 = 向下。含局域的耦合(畴内偶极子趋同)+ 退极化场(整体净极化的能量代价,趋向分畴)。降温经过 T_c 会长出畴;加电场使与场同向的畴扩张', bT: '净极化 ⟨P⟩ 随时间(蓝)与 T/T_c', bS: 'T > T_c 时 ⟨P⟩ 在零附近涨落;T < T_c 时 ⟨P⟩ 取决于畴的相对大小。这是二维 Ising 的示意,不对应具体晶体。180° 畴壁厚度 (5–20)×10⁻¹⁰ m,90° 畴壁 (50–100)×10⁻¹⁰ m',
+  enter() { P.T7 = 1.4; P.E7 = 0; initDM7(true); DM7.hist = []; syncCtl(); },
+  ctl: [['T7', '温度 T/T_c', 0.2, 1.8, 0.01, f2], ['E7', '电场(相对,正 = 向上)', -1, 1, 0.01, f2]],
+  btn: [['随机重置', () => { initDM7(true); }], ['全朝上(单畴)', () => { initDM7(false); }]],
+  tick(dt) { stepDM7(); DM7.hist = DM7.hist || []; DM7.hist.push(DM7.M); if (DM7.hist.length > 200) DM7.hist.shift(); },
+  lesson() { return `<h3>⑦ ${T('电畴')}(3.5.1.2)</h3>
+<p>假设铁电体整体上自发极化,晶体正负端面各出现一层束缚电荷,它们产生的电场(<b>电退极化场</b>)与极化方向相反,使静电能升高;在受机械约束时伴随自发极化的应变还使应变能增加。所以整体均匀极化不稳定,晶体趋向于分成多个小区域:每个区域内偶极子沿同一方向,不同区域不同,每个小区域叫<b>电畴</b>,畴间边界叫<b>畴壁</b>。观察方法有 TEM、偏光显微镜等。BaTiO₃ 室温有 180° 畴壁(两侧电矩反平行)和 90° 畴壁;畴壁厚度是各种能量平衡的结果,180° 畴壁较薄 (5–20)×10⁻¹⁰ m,90° 畴壁较厚 (50–100)×10⁻¹⁰ m。电畴结构与晶体结构有关:BaTiO₃ 在斜方晶系还有 60°、120° 畴壁,在菱形(菱方)晶系有 71°、109° 畴壁。</p>
+<p>铁电畴在外电场作用下趋向与场同向,称畴“转向”,通过新畴出现、发展与畴壁移动实现:<b>180° 畴转向通过许多尖劈形新畴出现和发展</b>,90° 畴主要靠畴壁侧向移动。180° 畴转向比较完全,但转向时引起较大内应力,所以不稳定:外场撤去后小部分畴恢复原位,大部分停留在新方向,称剩余极化——这就解释了上一步的 P_r。电滞回线就是畴在外场中运动的宏观描述。</p>
+<div class="eq">T/T_c = ${f2(P.T7)},E = ${f2(P.E7)}:净极化 ⟨P⟩ = <b>${f2(DM7.M)}</b>${P.T7 > 1 ? '(顺电态:无自发极化,平均为零)' : '(铁电态:分畴;加场看畴的生长)'}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cw = (W - 20) / NX7, ch = (H - 20) / NY7; for (let y = 0; y < NY7; y++) for (let x = 0; x < NX7; x++) { g.fillStyle = DM7.s[y * NX7 + x] > 0 ? alpha(C.c3, 0.7) : alpha(C.accent, 0.7); g.fillRect(10 + x * cw, 10 + y * ch, cw - 0.5, ch - 0.5); } pill(g, `T/T_c = ${f2(P.T7)}   ⟨P⟩ = ${f2(DM7.M)}`, 14, H - 14, C.ink, 'left', 12.5); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 200, y0: -1, y1: 1, xl: '时间(步)', yl: '⟨P⟩' }); const h = DM7.hist || []; poly(g, h.map((v, i) => [ax.X(i), ax.Y(v)]), C.accent, 3); }
+});
+
+/* ===================== ⑧ BaTiO3 起源 ===================== */
+const BT8 = { x: 0.4, v: 0 };
+function Ub(x, t) { return 4 * (t - 1) * x * x + 2 * x * x * x * x * 4; }
+function stepBT8(dt) { const t = P.Tt8 * 2, kT = 0.5 * t * 0.15, g0 = 2.0; for (let k = 0; k < 8; k++) { const h = 0.02, F = -(8 * (t - 1) * BT8.x + 32 * BT8.x ** 3); BT8.v += F * h * 0.4 - g0 * BT8.v * h + Math.sqrt(2 * g0 * kT * h) * (Math.random() * 2 - 1) * 1.7; BT8.x += BT8.v * h; } }
+STEPS.push({ tab: ['⑧ BaTiO₃ 自发极化', 'Ti⁴⁺ 偏离中心'], aT: 'TiO₆ 八面体中 Ti⁴⁺ 的位置:T > T_c 在中心附近无序,T < T_c 落入偏心的双势阱', aS: '蓝点 = 钛离子在势阱 U(x) = a(T−T_c)x² + bx⁴ 中的热运动(朗之万动力学)。T < T_c 时势阱变成双阱,钛离子偏向一侧,产生净偶极矩 → 自发极化;T > T_c 单阱,平均位置在中心', bT: 'BaTiO₃ 的相变序列与自发极化强度', bS: '>120℃ 立方(顺电,有对称中心,无压电)、5–120℃ 四方(铁电)、−90–5℃ 斜方、< −90℃ 菱方。P_s(T) 在 T_c 处消失;一级相变则突降为零',
+  enter() { P.Tt8 = 0.5; BT8.x = 0.4; BT8.v = 0; syncCtl(); },
+  ctl: [['Tt8', '温度 T/T_c', 0.1, 1.6, 0.01, f2]],
+  btn: [],
+  tick(dt) { stepBT8(dt); },
+  lesson() { const t = P.Tt8 * 2, x0 = t < 1 ? Math.sqrt((1 - t) / 4) : 0; return `<h3>⑧ 铁电体的起源:以 BaTiO₃ 为例(3.5.2.1)</h3>
+<p>铁电体有上千种,自发极化的机制各有不同,但都与晶体结构有关,主要是晶体中原子(离子)位置变化的结果:<b>氧八面体中离子偏离中心的运动</b>;氢键中质子运动有序化;氢氧根基团择优分布;含其他离子集团的极性分布等。本书以钙钛矿结构 BaTiO₃ 为例:高于 120 ℃ 为立方,5–120 ℃ 四方,−90–5 ℃ 斜方,低于 −90 ℃ 菱方;120 ℃ 以下都是铁电相(有自发极化),且电偶极矩方向受外电场控制。</p>
+<p><b>为什么 120 ℃ 以下有自发极化?</b>Ti⁴⁺ 被 6 个 O²⁻ 围成氧八面体 TiO₆(钛/氧半径比 0.468,配位数 6)。规则的 TiO₆ 有对称中心,6 个 Ti–O 电偶极矩两两反平行抵消;但当 Ti⁴⁺ 向一侧偏离围绕它的氧离子,就出现净偶极矩。BaTiO₃ 中每个氧离子只与 2 个钛离子耦合,TiO₆ 位于钡离子决定的方向上,保证每个晶胞都有净偶极矩;Ba、Pb、Sr 原子尺寸大,Ti 在 Ba–O 面心立方的八面体间隙里稳定性较差,稍有能量作用便偏离中心。<b>T > T_c</b>:热能足以使 Ti⁴⁺ 在中心位置附近任意运动,无反对称可言,加场虽能使 Ti⁴⁺ 产生较大偶极矩,但不能自发极化;<b>T ≤ T_c</b>:Ti⁴⁺ 与氧离子作用强于热振动,结构由立方变四方,Ti⁴⁺ 偏离对称中心,产生永久偶极矩并形成电畴。一般地,自发极化包括两部分:离子直接位移和电子云的形变,其中离子位移极化约占总极化的 39%。更现代的理解是${T('软模')}理论(书只点到)。</p>
+<div class="eq">T/T_c = ${f2(P.Tt8)}(U = 4(τ−1)x² + 8x⁴,τ = T/T_c·2 的无量纲示意):双阱最低点 x₀ = ${f2(x0)}(τ<1 时 ∝ √(1−τ));当前钛离子位置 x = ${f2(BT8.x)}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -1.2, x1: 1.2, y0: -1.2, y1: 1.5, xl: 'Ti⁴⁺ 位移 x', yl: 'U(x)' }), t = P.Tt8 * 2; curve(g, x => 4 * (t - 1) * x * x + 8 * Math.pow(x, 4), -1.2, 1.2, ax.X, ax.Y, C.accent, 3, [], 200); dot(g, ax.X(clamp(BT8.x, -1.2, 1.2)), ax.Y(clamp(4 * (t - 1) * BT8.x ** 2 + 8 * BT8.x ** 4, -1.2, 1.5)) - 6, 7, C.c3); ln(g, ax.X(0), ax.T, ax.X(0), ax.T + ax.ph, alpha(C.muted, 0.6), 1, [4, 3]); txt(g, t < 1 ? '双阱:T < T_c' : '单阱:T > T_c', ax.X(0), ax.T + 14, t < 1 ? C.c3 : C.accent, 13, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -120, x1: 160, y0: 0, y1: 1.1, xl: 'T / ℃', yl: 'P_s(相对)' }); const ph = [[-120, -90, '菱方'], [-90, 5, '斜方'], [5, 120, '四方'], [120, 160, '立方']]; ph.forEach((p, i) => { g.fillStyle = alpha([C.accent, C.c2, C.c3, C.muted][i], 0.15); g.fillRect(ax.X(p[0]), ax.T, ax.X(p[1]) - ax.X(p[0]), ax.ph); txt(g, p[2], (ax.X(p[0]) + ax.X(p[1])) / 2, ax.T + ax.ph - 8, C.ink, 12, 'center'); }); curve(g, T => T < 120 ? Math.sqrt(Math.max(0, (120 - T) / 240)) * 1.55 : 0, -120, 160, ax.X, ax.Y, C.accent, 3, [], 200); const TC = -120 + (P.Tt8 / 1.6) * 280; dot(g, ax.X(TC), ax.Y(TC < 120 ? Math.sqrt(Math.max(0, (120 - TC) / 240)) * 1.55 : 0), 6, C.c3); txt(g, 'P_s 示意曲线(非实测)', ax.L + 6, ax.T + 14, C.muted, 11.5, 'left'); }
+});
+
+/* ===================== ⑨ 点群包含关系 ===================== */
+const PG = [['三斜', ['1', '1̄']], ['单斜', ['2', 'm', '2/m']], ['正交', ['222', 'mm2', 'mmm']], ['四方', ['4', '4̄', '4/m', '422', '4mm', '4̄2m', '4/mmm']], ['三方', ['3', '3̄', '32', '3m', '3̄m']], ['六方', ['6', '6̄', '6/m', '622', '6mm', '6̄m2', '6/mmm']], ['立方', ['23', 'm3̄', '432', '4̄3m', 'm3̄m']]];
+const CEN = new Set(['1̄', '2/m', 'mmm', '4/m', '4/mmm', '3̄', '3̄m', '6/m', '6/mmm', 'm3̄', 'm3̄m']), POL = new Set(['1', '2', 'm', 'mm2', '4', '4mm', '3', '3m', '6', '6mm']);
+const EX9 = [['α-石英', '32'], ['电气石', '3m'], ['BaTiO₃(立方,顺电)', 'm3̄m'], ['BaTiO₃(四方,铁电)', '4mm'], ['KDP 顺电相', '4̄2m'], ['罗息盐', '222']];
+STEPS.push({ tab: ['⑨ 点群与三性', '压电 ⊃ 热释电 ⊃ 铁电'], aT: '32 个晶体点群:哪些能有压电性、热释电性', aS: '灰 = 有对称中心(11 个)→ 无压电、无热释电。蓝 = 无对称中心且无极轴 → 只有压电(除 432 因对称性压电为零)。橙 = 极性点群(10 个,有极轴)→ 压电+热释电,其中电偶极矩可被外场翻转者才是铁电体', bT: '包含关系:铁电体 ⊂ 热释电体 ⊂ 压电体 ⊂ 电介质', bS: '“铁电体一定是压电体和热释电体”,反之不然(石英只有压电;电气石有热释电但偶极矩不可翻转,不是铁电体)。点击上面的材料按钮,看它在点群表和包含图中的位置',
+  enter() { P.pg9 = 0; syncCtl(); },
+  ctl: [],
+  btn: EX9.map((e, i) => [e[0], () => { P.pg9 = i; }]),
+  lesson() { const [nm, pg] = EX9[P.pg9], cen = CEN.has(pg), pol = POL.has(pg), pz = !cen && pg !== '432', fe = pol && (nm.includes('四方') || nm.includes('罗息')); return `<h3>⑨ 铁电性、压电性、热释电性的关系(3.5.2.2)</h3>
+<p>至此介绍了一般电介质(电场极化)、压电体(无对称中心)、热释电体(无对称中心、自发极化、极轴)、铁电体(自发极化、电滞回线)。书中表 3.7:一般电介质只有“电场极化”;压电体要求“无对称中心”;热释电体再要求“自发极化、极轴”;铁电体再要求“电滞回线”(有学者认为不一定要完整回线,只要自发偶极矩可在场中改变方向)。关系如右图:<b>铁电体一定是压电体和热释电体</b>。居里温度以上,有些铁电体失去铁电性但其顺电体仍无对称中心,仍有压电性,如磷酸二氢钾(KDP);有些顺电相有对称中心,例如 BaTiO₃(立方),居里温度以上既无铁电性也无压电性。</p>
+<p>表 3.8:32 个点群中有对称中心的 11 个;无对称中心的点群中只有 <b>10 种有极轴</b>(极性晶体,都有自发极化),但是具有自发极化的晶体,只有电偶极矩可在外电场作用下改变到相反方向者才称铁电体。(无对称中心的 21 个点群中,432 因对称性压电系数全为零,所以压电点群共 20 个——这是晶体物理的通行结论。)</p>
+<div class="eq">${nm}:点群 ${pg} → ${cen ? '有对称中心:无压电、无热释电、无铁电' : pol ? '极性点群:压电 ✓,热释电 ✓,' + (fe ? '铁电 ✓(偶极矩可翻转)' : '铁电 ✗(偶极矩不可翻转)') : pz ? '无对称中心、非极性:只有压电 ✓' : '无对称中心但压电为 0(432)'}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, pg = EX9[P.pg9][1], rh = (H - 30) / 7, x0 = 70; PG.forEach(([sys, list], r) => { txt(g, sys, 8, 20 + r * rh + rh / 2, C.muted, 12.5, 'left'); list.forEach((p, i) => { const cen = CEN.has(p), pol = POL.has(p), x = x0 + i * ((W - x0 - 10) / 7), y = 14 + r * rh; g.fillStyle = cen ? alpha(C.muted, 0.35) : pol ? alpha(C.c3, 0.7) : p === '432' ? alpha(C.muted, 0.2) : alpha(C.accent, 0.6); g.fillRect(x, y, (W - x0 - 10) / 7 - 4, rh - 5); if (p === pg) { g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(x - 1, y - 1, (W - x0 - 10) / 7 - 2, rh - 3); } txt(g, p, x + ((W - x0 - 10) / 7 - 4) / 2, y + (rh - 5) / 2, C.ink, 12, 'center', 'middle'); }); }); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, cx = W / 2, cy = H / 2, [nm, pg] = EX9[P.pg9], cen = CEN.has(pg), pol = POL.has(pg), pz = !cen && pg !== '432', fe = pol && (nm.includes('四方') || nm.includes('罗息')), lv = fe ? 4 : pol ? 3 : pz ? 2 : 1; [[W * 0.46, H * 0.46, '电介质', C.muted], [W * 0.38, H * 0.37, '压电体', C.accent], [W * 0.27, H * 0.26, '热释电体', C.c3], [W * 0.14, H * 0.14, '铁电体', C.gap]].forEach((e, i) => { g.beginPath(); g.ellipse(cx, cy + (i) * 18 - 14, e[0], e[1], 0, 0, TAU); g.fillStyle = alpha(e[3], 0.12 + 0.1 * (lv >= 4 - i ? 1 : 0)); g.fill(); g.strokeStyle = e[3]; g.lineWidth = lv >= 4 - i ? 3.2 : 1.4; g.stroke(); txt(g, e[2], cx, cy + i * 18 - 14 - e[1] + 14, e[3], 12.5, 'center'); }); pill(g, `${nm}(${pg}):${['', '仅是电介质', '压电体', '热释电体(非铁电)', '铁电体'][lv]}`, cx, H - 16, C.ink, 'center', 12.5); }
+});
+
+/* ================= 框架 ================= */
+let cur = 0;
+$('tabs').innerHTML = STEPS.map((s, i) => `<button class="tab" data-s="${i}" aria-pressed="${i === 0}">${s.tab[0]}<small>${s.tab[1]}</small></button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStep(+b.dataset.s); });
+function setStep(i) {
+  cur = i; const s = STEPS[i];
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+  $('aTitle').textContent = s.aT; $('aSub').textContent = s.aS; $('bTitle').textContent = s.bT; $('bSub').textContent = s.bS;
+  if (typeof refreshLesson === 'function') refreshLesson(); else $('lesson').innerHTML = s.lesson(); if (typeof buildOps === 'function') buildOps(); if (s.enter) s.enter.call(s);
+  $('ctl').innerHTML = (s.ctl || []).map(([k, l, mn, mx, st]) => `<div class="field"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input id="c_${k}" data-k="${k}" type="range" min="${mn}" max="${mx}" step="${st}"></div>`).join('');
+  $('btns').innerHTML = (s.btn || []).map(([l], j) => `<button class="btn" data-b="${j}">${l}</button>`).join('');
+  $('read').hidden = true;
+  syncCtl();
+}
+$('ctl').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value; if (k === 'a' || k === 'xi') getJ(); P.wanAuto = false; P.siAuto = false; if (k === 'pathS') P.playing = false; syncCtl(); });
+$('btns').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; STEPS[cur].btn[+b.dataset.b][1](); });
+function syncCtl(quiet) { (STEPS[cur].ctl || []).forEach(([k, , , , , f]) => { const el = $('c_' + k); if (!el) return; if (!quiet || document.activeElement !== el) el.value = P[k]; $('o_' + k).textContent = f(P[k]); }); }
+$('cvA').addEventListener('click', e => { const s = STEPS[cur]; if (!s.click) return; const r = e.currentTarget.getBoundingClientRect(); s.click.call(s, e.clientX - r.left, e.clientY - r.top); });
+
+{ const c = $('cvA'); let dn = false;
+  const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { const s = STEPS[cur]; if (!s.drag) return; dn = true; c.setPointerCapture(e.pointerId); s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointermove', e => { const s = STEPS[cur]; c.style.cursor = s.drag ? 'crosshair' : 'default'; if (dn && s.drag) s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointerup', () => dn = false); c.addEventListener('pointercancel', () => dn = false); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; P.t += dt;
+  const s = STEPS[cur]; if (s.tick) s.tick.call(s, dt);
+  if (cvs.cvA.w) s.drawA.call(s, begin('cvA')); if (cvs.cvB.w) s.drawB.call(s, begin('cvB'));
+  requestAnimationFrame(frame);
+}
+const themeRefresh = () => readColors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeRefresh);
+new MutationObserver(themeRefresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+readColors(); setStep(0); requestAnimationFrame(frame);
+
+var refreshLesson = function () { $('lesson').innerHTML = STEPS[cur].lesson(); };
+$('ctl').addEventListener('input', e => { if (e.target.dataset.k) refreshLesson(); });
+window.sim = { P, STEPS, setStep, FE6, DM7, BT8, Dq };
+})();
+</script>
+
+</body>
+</html>
